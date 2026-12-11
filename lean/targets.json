@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-045644-612B-AlhasanFawwazEqualityForPositiveInputsInDiffuseFactors",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every such factor $M$ and every such density $\\rho$, define the positive-input Alhasan–Fawwaz constant by\n$$\na_+^M(\\rho)=\\sup\\left\\{\n\\frac{\\phi_\\rho(A)}{\\phi_\\rho(\\lvert A+\\mathrm{i}B\\rvert)}\n:\\ A,B\\in M_+,\\ A+\\mathrm{i}B\\ne 0\n\\right\\}.\n$$\nThe denominator is strictly positive for every admissible pair. In a factor the central condition number is $\\kappa_Z(\\rho)=\\lVert\\rho\\rVert\\,\\lVert\\rho^{-1}\\rVert$, with the operator norm. Does the exact equality\n$$\na_+^M(\\rho)=G_Z(\\rho)=\n\\frac{1+\\kappa_Z(\\rho)}{2\\sqrt{\\kappa_Z(\\rho)}}\n$$\nhold for every $M$ and $\\rho$ as above?",
+          "title": "The Alhasan–Fawwaz equality for positive inputs in finite diffuse factors",
+          "value": "The question asks whether the central Kantorovich upper bound is sharp in every finite diffuse factor when both the real and imaginary parts of the tested operator are positive."
+        },
+        "zh": {
+          "statement": "对每个上述因子 $M$ 及每个上述密度 $\\rho$，定义正输入的 Alhasan–Fawwaz 常数\n$$\na_+^M(\\rho)=\\sup\\left\\{\n\\frac{\\phi_\\rho(A)}{\\phi_\\rho(\\lvert A+\\mathrm{i}B\\rvert)}\n:\\ A,B\\in M_+,\\ A+\\mathrm{i}B\\ne 0\n\\right\\}.\n$$\n对每一组允许的输入，分母都严格为正。在因子中，中心条件数为 $\\kappa_Z(\\rho)=\\lVert\\rho\\rVert\\,\\lVert\\rho^{-1}\\rVert$，其中范数为算子范数。对所有上述 $M$ 和 $\\rho$，是否都有精确等式\n$$\na_+^M(\\rho)=G_Z(\\rho)=\n\\frac{1+\\kappa_Z(\\rho)}{2\\sqrt{\\kappa_Z(\\rho)}}\\ ?\n$$",
+          "title": "弥散有限因子中正输入的 Alhasan–Fawwaz 等式",
+          "value": "本题问，当被检验算子的实部和虚部均为正时，中心 Kantorovich 上界在每个弥散有限因子中是否仍为最佳上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sami Abdullah Abed",
+          "Irina Nikolaeva",
+          "Andrej Novikov"
+        ],
+        "locator": "Page fifty-nine, section eleven, subsection two, item five, last sentence, referring to the factor equality question in the preceding sentence.",
+        "path": "README.md",
+        "prior_credit": "H. Alhasan and K. Fawwaz introduced the underlying trace inequality. Sami Abdullah Abed, Irina Nikolaeva and Andrej Novikov posed the positive-input factor question and proved the general upper bound used in it.",
+        "revision": "9cd094e87bbca21f9465fedadeaab711fd55aebb",
+        "sha256": "be216c9adcb822fd0ac7aa847ae15a451ef202c1f13d5547c1f29b6278ad6ca4"
+      },
+      "state": "preparing",
+      "target_digest": "78335fe6854ad00cf7822e31c7ce1b6519521c5001fedd50660215d096d6619d"
+    }
+  }
 }
