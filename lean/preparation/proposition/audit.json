@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A proper nonzero subprojection is required for every nonzero projection. This excludes matrix factors, including the scalar algebra on a nonzero space.",
+      "clause": "type-ii-one-factor",
+      "conclusion": "Each eligible algebra is in the scope of the same sharpness assertion for every positive invertible density on it.",
+      "definitions": "The operator space is the space of continuous complex-linear endomorphisms. Subordinate projections satisfy the product relation with the larger projection.",
+      "dependencies": "Finite tests of matrix coefficients with a common positive tolerance form a neighborhood basis for the weak operator topology. For self-adjoint projections the reversed product relation follows by adjoints.",
+      "hypotheses": "The unit, adjoints, complex scalars, sums, products and weak operator closure define the von Neumann algebra. The scalar center and the proper subprojection condition impose factoriality and diffuseness.",
+      "nonvacuity": "A diffuse finite factor with its faithful normal tracial state satisfies these conditions. Normalization of the trace also rules out the zero Hilbert space.",
+      "quantifiers": "The outer quantifiers range over complex Hilbert spaces and sets of bounded operators that meet the stated algebra conditions.",
+      "scope_and_credit": "Section Three, Subsection One supplies the von Neumann algebra setting. The type two one factor restriction comes from the specific question in Section Eleven, Subsection Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Faithfulness allows value zero on the zero operator. The normalization concerns the trace at the identity and the density scale is free.",
+      "clause": "faithful-normal-tracial-state",
+      "conclusion": "The functional in every quotient is formed from this trace by multiplying the tested operator by the density before taking the trace.",
+      "definitions": "Normalization evaluates the trace at the identity. On positive elements the value is real and nonnegative, and strictly positive on nonzero positive elements.",
+      "dependencies": "The order encoded by the positive difference agrees with the usual operator order on self-adjoint elements. The least upper bound relation tests the real trace values.",
+      "hypotheses": "Linearity, cyclicity, faithfulness and preservation of suprema of bounded increasing positive families realize the faithful normal tracial state in the manuscript.",
+      "nonvacuity": "A type two one factor carries a normalized faithful normal trace. Its restriction to the algebra can be extended as a function on the ambient operator set.",
+      "quantifiers": "Every candidate trace is tested, with linearity and cyclicity required on the algebra and normality tested on nonempty upward directed positive sets with a supremum.",
+      "scope_and_credit": "The trace convention is stated in Section Three, Subsection One. The finite dimensional solution uses matrix traces in its separate matrix problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity is an admissible density and any strictly positive scalar multiple remains admissible. A singular density cannot satisfy the inverse identities.",
+      "clause": "positive-invertible-density",
+      "conclusion": "The fixed density enters both weighted trace evaluations and the central condition number through the norm of its inverse.",
+      "definitions": "Positivity is expressed by a square inside the algebra. The two products with the inverse identify the usual inverse as an element of the algebra.",
+      "dependencies": "Positive square roots lie in a von Neumann algebra by functional calculus, and a two-sided inverse in a unital algebra is unique.",
+      "hypotheses": "The density may be any positive invertible algebra element with arbitrary positive trace, including scalar densities of any positive scale.",
+      "nonvacuity": "The identity and its inverse meet the conditions in every eligible factor. Faithfulness gives positive trace on every admissible density.",
+      "quantifiers": "For each eligible factor and trace, the target ranges over all densities and their inverses satisfying the displayed antecedents.",
+      "scope_and_credit": "Section Three, Subsection One defines the positive invertible densities and their weighted trace functionals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is allowed as either input if the combination stays nonzero. Singular nonzero combinations are eligible.",
+      "clause": "admissible-positive-inputs",
+      "conclusion": "The set of real values is generated from the positive-input variant specified by the closing sentence of the original question.",
+      "definitions": "The combination adds the first input to the second input multiplied by the imaginary unit. Algebra membership follows from the witnesses for positivity.",
+      "dependencies": "The positive-square encoding includes all positive elements because the algebra is closed under positive square roots.",
+      "hypotheses": "Both the first and second inputs are positive in the semidefinite sense. The nonzero condition is on their combination.",
+      "nonvacuity": "The identity as first input and zero as second input give an admissible combination equal to the identity.",
+      "quantifiers": "The real quotient set ranges over every pair of algebra elements in the positive cone whose complex combination is nonzero.",
+      "scope_and_credit": "Section Five, Subsection Twelve defines the original class. Section Eleven, Subsection Two, Item Five extends the factor question to the class with positive second input.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singular nonzero combination still has a positive nonzero modulus, so this square-root definition applies throughout the specified domain.",
+      "clause": "operator-modulus",
+      "conclusion": "The denominator uses the weighted trace evaluated on that modulus, with the adjoint on the left of the squared expression.",
+      "definitions": "The modulus is the nonnegative square root of the product of the adjoint of the combination with the combination itself.",
+      "dependencies": "Multiplication is operator composition. Positivity and the equation for the square together encode the square root used in the paper.",
+      "hypotheses": "The operator modulus lies in the algebra and is positive, so its defining square equation picks the usual modulus.",
+      "nonvacuity": "Functional calculus in the von Neumann algebra supplies the unique positive root for each admissible combination.",
+      "quantifiers": "Each pair in the quotient set is paired with an operator modulus, which is uniquely determined by the complex combination.",
+      "scope_and_credit": "The modulus convention appears in Section Three, Subsection One and is used unchanged in the quotient definition in Section Five, Subsection Twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ratio is zero when the first input is zero and the second is nonzero. The ratio is one for identity as first input and zero as second input.",
+      "clause": "real-weighted-trace-quotient",
+      "conclusion": "Each real quotient equals the weighted trace of the first argument divided by that of the modulus, in precisely that order.",
+      "definitions": "The numerator is the weighted trace of the first input. The denominator is the weighted trace of the modulus, with both values regarded as real.",
+      "dependencies": "Cyclicity and positivity of the trace justify taking real parts, even though the original products of positive operators need not commute.",
+      "hypotheses": "Cyclicity moves a square root of the tested positive element around the trace, giving the trace of a positive sandwich. For the denominator that sandwich is nonzero by invertibility of the density and the nonzero modulus.",
+      "nonvacuity": "Faithfulness makes the denominator strictly positive for every eligible pair, so the explicit Lean check keeps the whole original class.",
+      "quantifiers": "For every admissible pair the numerator and denominator are evaluated with the same fixed density and the same normalized trace.",
+      "scope_and_credit": "Section Three, Subsection One defines the functional, and the opening of Section Five, Subsection Twelve gives this ratio.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value is one for positive scalar densities and is invariant under multiplying any density by a positive scalar.",
+      "clause": "central-condition-number",
+      "conclusion": "The product of norms is precisely the real parameter inserted into the central Kantorovich expression in the last line of the target.",
+      "definitions": "On a factor the central envelopes are the spectral endpoints times the identity. Their ratio is the product of the operator norms of the density and its inverse.",
+      "dependencies": "The bounded operator norm and the spectral endpoint identity for positive invertible operators give the factor formula in Table Two.",
+      "hypotheses": "The density is positive and invertible, so both spectral endpoints are positive and the ratio is finite.",
+      "nonvacuity": "On every eligible factor the density times its inverse is the nonzero identity, so the product of norms is at least one.",
+      "quantifiers": "The condition number is computed for the particular density of each factor instance and its two-sided inverse.",
+      "scope_and_credit": "Section Three, Subsection Two and Table Two identify the ordinary and central condition numbers on factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For scalar densities the value is one. The least upper bound formulation permits a sharp value approached by quotients without an attaining pair.",
+      "clause": "sharp-constant",
+      "conclusion": "The given value must bound all admissible quotients and be at most every upper bound. This expresses the exact supremum equality.",
+      "definitions": "The central Kantorovich value is one plus the condition number divided by twice its positive square root.",
+      "dependencies": "For a nonempty bounded subset of the reals the usual supremum equals a specified number exactly when that number is a least upper bound.",
+      "hypotheses": "The assertion concerns the restricted real quotient set, which contains one and is bounded above by the central Kantorovich value.",
+      "nonvacuity": "The identity and zero give a quotient of one. The upper bound from Proposition Five point Forty-Four applies by inclusion of the positive-input class.",
+      "quantifiers": "The least upper bound assertion is universal over the factors, traces and positive invertible densities introduced earlier in the target.",
+      "scope_and_credit": "The equality is the factor subquestion extended by the last sentence of Item Five. The paper supplies the upper bound and poses its sharpness as a question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5243ba210b8958277bd7e54e96a40b38fdec412a160e057be7dc18d54799e796",
+  "repository": "lean4human/L4H-20261211-045644-612B-AlhasanFawwazEqualityForPositiveInputsInDiffuseFactors",
+  "reviewer_operation": "site-review-EbasHDFRFkmZoOjxO754toOx1CmQfoIrgKMx-iYK01E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original question on page fifty-nine applies the preceding type two one factor equality to the variant with a positive second input. Section Three fixes the algebra, trace, density and central condition number, and Section Five fixes the weighted quotient and its operator modulus. The connected clauses account for those definitions, the full universal range, the nonzero test and real quotient, and the exact least upper bound. The published upper bound applies to the restricted class by inclusion. Sharpness is the proof obligation left by the question.",
+  "source_digest": "be216c9adcb822fd0ac7aa847ae15a451ef202c1f13d5547c1f29b6278ad6ca4",
+  "target_id": "proposition"
+}

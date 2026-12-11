@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $M\\subseteq\\mathcal B(H)$ be a type $\\mathrm{II}_1$ von Neumann factor on a complex Hilbert space",
+      "id": "type-ii-one-factor",
+      "lean_fragment": "  ∀ (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H],\n    let Operator := H →L[ℂ] H\n    ∀ (M : Set Operator) (trace : Operator → ℂ),\n      let adjoint (x : Operator) : Operator := ContinuousLinearMap.adjoint x\n      let positive (x : Operator) : Prop := ∃ y ∈ M, x = adjoint y * y\n      let projection (p : Operator) : Prop := p ∈ M ∧ adjoint p = p ∧ p * p = p\n      let upperBound (S : Set Operator) (x : Operator) : Prop :=\n        x ∈ M ∧ ∀ a ∈ S, positive (x - a)\n      (1 : Operator) ∈ M →\n      (∀ x ∈ M, adjoint x ∈ M) →\n      (∀ (z : ℂ) (x : Operator), x ∈ M → z • x ∈ M) →\n      (∀ x ∈ M, ∀ y ∈ M, x + y ∈ M ∧ x * y ∈ M) →\n      (∀ x : Operator,\n        (∀ (n : ℕ) (u v : Fin n → H) (ε : ℝ), 0 < ε →\n          ∃ y ∈ M, ∀ j : Fin n,\n            ‖@Inner.inner ℂ H _ ((y - x) (u j)) (v j)‖ < ε) →\n        x ∈ M) →\n      (∀ x ∈ M, (∀ y ∈ M, x * y = y * x) → ∃ z : ℂ, x = z • (1 : Operator)) →\n      (∀ p : Operator, projection p → p ≠ 0 →\n        ∃ q : Operator, projection q ∧ q ≠ 0 ∧ q ≠ p ∧ p * q = q) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\tau$ be its faithful normal tracial state with $\\tau(1)=1$.",
+      "id": "faithful-normal-tracial-state",
+      "lean_fragment": "      trace 1 = 1 →\n      (∀ (z : ℂ) (x : Operator), x ∈ M → trace (z • x) = z * trace x) →\n      (∀ x ∈ M, ∀ y ∈ M,\n        trace (x + y) = trace x + trace y ∧ trace (x * y) = trace (y * x)) →\n      (∀ x : Operator, positive x →\n        (trace x).im = 0 ∧ 0 ≤ (trace x).re ∧ (x ≠ 0 → 0 < (trace x).re)) →\n      (∀ (S : Set Operator) (x : Operator), S.Nonempty →\n        (∀ a ∈ S, positive a) →\n        (∀ a ∈ S, ∀ b ∈ S, ∃ c ∈ S, positive (c - a) ∧ positive (c - b)) →\n        upperBound S x →\n        (∀ y : Operator, upperBound S y → positive (y - x)) →\n        IsLUB (Set.image (fun a : Operator => (trace a).re) S) (trace x).re) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\rho\\in M$ be any positive invertible operator and set $\\phi_\\rho(Y)=\\tau(\\rho Y)$ for $Y\\in M$. The density $\\rho$ may have any positive trace.",
+      "id": "positive-invertible-density",
+      "lean_fragment": "      ∀ (density inverse : Operator), positive density → inverse ∈ M →\n        density * inverse = 1 → inverse * density = 1 →\n        let kappa : ℝ := ‖density‖ * ‖inverse‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": ":\\ A,B\\in M_+,\\ A+\\mathrm{i}B\\ne 0",
+      "id": "admissible-positive-inputs",
+      "lean_fragment": "        let quotientValues : Set ℝ :=\n          {r | ∃ A B modulus : Operator,\n            let X := A + Complex.I • B\n            positive A ∧ positive B ∧ positive modulus ∧ X ≠ 0 ∧\n              modulus * modulus = adjoint X * X ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $M_+$ for the positive cone of $M$ and $\\lvert X\\rvert=(X^*X)^{1/2}$ for the operator modulus.",
+      "id": "operator-modulus",
+      "lean_fragment": "          {r | ∃ A B modulus : Operator,\n            let X := A + Complex.I • B\n            positive A ∧ positive B ∧ positive modulus ∧ X ≠ 0 ∧\n              modulus * modulus = adjoint X * X ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na_+^M(\\rho)=\\sup\\left\\{\n\\frac{\\phi_\\rho(A)}{\\phi_\\rho(\\lvert A+\\mathrm{i}B\\rvert)}\n:\\ A,B\\in M_+,\\ A+\\mathrm{i}B\\ne 0\n\\right\\}.\n$$\nThe denominator is strictly positive for every admissible pair.",
+      "id": "real-weighted-trace-quotient",
+      "lean_fragment": "              0 < (trace (density * modulus)).re ∧\n              r = (trace (density * A)).re / (trace (density * modulus)).re}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In a factor the central condition number is $\\kappa_Z(\\rho)=\\lVert\\rho\\rVert\\,\\lVert\\rho^{-1}\\rVert$, with the operator norm.",
+      "id": "central-condition-number",
+      "lean_fragment": "        let kappa : ℝ := ‖density‖ * ‖inverse‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na_+^M(\\rho)=G_Z(\\rho)=\n\\frac{1+\\kappa_Z(\\rho)}{2\\sqrt{\\kappa_Z(\\rho)}}\n$$\nhold for every $M$ and $\\rho$ as above?",
+      "id": "sharp-constant",
+      "lean_fragment": "        IsLUB quotientValues ((kappa + 1) / (2 * Real.sqrt kappa))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9cd094e87bbca21f9465fedadeaab711fd55aebb",
+  "reading": {
+    "en": {
+      "contribution": "This registration isolates the positive-input factor question and formalizes it as an exact least upper bound for the weighted trace quotient. The quotient allows nonzero singular combined operators and requires no attainment.",
+      "credit": "Sami Abdullah Abed, Irina Nikolaeva and Andrej Novikov pose this variant in the closing sentence of item five in the von Neumann algebra open problems and give the general upper bound. H. Alhasan and K. Fawwaz introduced the underlying trace characterization.",
+      "motivation": "The paper identifies a central Kantorovich upper bound for the Alhasan–Fawwaz quotient. The question asks whether that upper bound is sharp for every positive invertible density in every finite diffuse factor when both inputs are positive.",
+      "statement": "For every such factor $M$ and every such density $\\rho$, define the positive-input Alhasan–Fawwaz constant by\n$$\na_+^M(\\rho)=\\sup\\left\\{\n\\frac{\\phi_\\rho(A)}{\\phi_\\rho(\\lvert A+\\mathrm{i}B\\rvert)}\n:\\ A,B\\in M_+,\\ A+\\mathrm{i}B\\ne 0\n\\right\\}.\n$$\nThe denominator is strictly positive for every admissible pair. In a factor the central condition number is $\\kappa_Z(\\rho)=\\lVert\\rho\\rVert\\,\\lVert\\rho^{-1}\\rVert$, with the operator norm. Does the exact equality\n$$\na_+^M(\\rho)=G_Z(\\rho)=\n\\frac{1+\\kappa_Z(\\rho)}{2\\sqrt{\\kappa_Z(\\rho)}}\n$$\nhold for every $M$ and $\\rho$ as above?",
+      "title": "The Alhasan–Fawwaz equality for positive inputs in finite diffuse factors"
+    },
+    "zh": {
+      "contribution": "本登记将正输入的因子子问单独形式化为加权迹商集合的精确最小上界。允许非零的奇异组合算子，也允许上确界仅由商值逼近。",
+      "credit": "Sami Abdullah Abed、Irina Nikolaeva 和 Andrej Novikov 在冯诺依曼代数开放问题第五项末句提出这一变体，并在正文给出通用上界。H. Alhasan 和 K. Fawwaz 提出了作为背景的迹泛函刻画。",
+      "motivation": "论文给出了 Alhasan–Fawwaz 商的中心 Kantorovich 上界。本题问两个输入都为半正定时，对每个弥散有限因子及其每个正可逆密度，这一上界是否都最优。",
+      "statement": "对每个上述因子 $M$ 及每个上述密度 $\\rho$，定义正输入的 Alhasan–Fawwaz 常数\n$$\na_+^M(\\rho)=\\sup\\left\\{\n\\frac{\\phi_\\rho(A)}{\\phi_\\rho(\\lvert A+\\mathrm{i}B\\rvert)}\n:\\ A,B\\in M_+,\\ A+\\mathrm{i}B\\ne 0\n\\right\\}.\n$$\n对每一组允许的输入，分母都严格为正。在因子中，中心条件数为 $\\kappa_Z(\\rho)=\\lVert\\rho\\rVert\\,\\lVert\\rho^{-1}\\rVert$，其中范数为算子范数。对所有上述 $M$ 和 $\\rho$，是否都有精确等式\n$$\na_+^M(\\rho)=G_Z(\\rho)=\n\\frac{1+\\kappa_Z(\\rho)}{2\\sqrt{\\kappa_Z(\\rho)}}\\ ?\n$$",
+      "title": "弥散有限因子中正输入的 Alhasan–Fawwaz 等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-045644-612B-AlhasanFawwazEqualityForPositiveInputsInDiffuseFactors",
+  "review_scope": {
+    "boundary_cases": "Zero individual inputs and singular nonzero combined operators are in scope. The scalar density case gives the value one. The result asks for the supremum and permits failure of attainment.",
+    "correspondence": {
+      "conclusion": "The central Kantorovich value is asserted to be exactly the supremum of the admissible quotients for every such factor and density.",
+      "correspondence": "The target encodes the factor and trace through operator-algebra and normality conditions, and expresses the exact supremum through the least upper bound relation on real quotients.",
+      "definitions": "The quotient uses the trace weighted by a positive invertible density and the positive square root of the adjoint product. The central condition number is the ordinary operator condition number on a factor.",
+      "hypotheses": "The ambient algebra is a finite diffuse von Neumann factor with a faithful normal tracial state. Both inputs are positive and their complex combination is nonzero.",
+      "reviewer": "site-review-EbasHDFRFkmZoOjxO754toOx1CmQfoIrgKMx-iYK01E",
+      "scope": "The registration covers the positive-input type two one factor equality. The fixed-dimension matrix bound, the unrestricted factor equality and determination of the full constant are separate source questions.",
+      "source_statement": "The final sentence of Item Five in Section Eleven, Subsection Two extends the immediately preceding factor equality question to a positive second input."
+    },
+    "dependencies": "Use the paper’s Section Three and Table Two for the trace and condition number, Section Five for the quotient and upper bound, and Section Eleven for the restricted class and the sharpness question.",
+    "domains": "The Hilbert space is complex, the factor is finite and diffuse, the trace is normalized, and all positive invertible densities in the factor are in scope.",
+    "nonvacuity": "The identity with zero second input gives quotient one in every eligible factor. Faithfulness of the weighted trace gives positive denominator throughout the quotient domain.",
+    "preparer": "site-publication-9cd094e87bbca21f9465fedadeaab711fd55aebb",
+    "reviewer": "site-review-EbasHDFRFkmZoOjxO754toOx1CmQfoIrgKMx-iYK01E",
+    "source_sha256": "be216c9adcb822fd0ac7aa847ae15a451ef202c1f13d5547c1f29b6278ad6ca4",
+    "target_digest": "78335fe6854ad00cf7822e31c7ce1b6519521c5001fedd50660215d096d6619d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sami Abdullah Abed",
+      "Irina Nikolaeva",
+      "Andrej Novikov"
+    ],
+    "locator": "Page fifty-nine, section eleven, subsection two, item five, last sentence, referring to the factor equality question in the preceding sentence.",
+    "path": "README.md",
+    "prior_credit": "H. Alhasan and K. Fawwaz introduced the underlying trace inequality. Sami Abdullah Abed, Irina Nikolaeva and Andrej Novikov posed the positive-input factor question and proved the general upper bound used in it.",
+    "revision": "9cd094e87bbca21f9465fedadeaab711fd55aebb",
+    "sha256": "be216c9adcb822fd0ac7aa847ae15a451ef202c1f13d5547c1f29b6278ad6ca4"
+  },
+  "source_digest": "be216c9adcb822fd0ac7aa847ae15a451ef202c1f13d5547c1f29b6278ad6ca4",
+  "sources": {
+    "README.md": {
+      "sha256": "be216c9adcb822fd0ac7aa847ae15a451ef202c1f13d5547c1f29b6278ad6ca4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H],\n    let Operator := H →L[ℂ] H\n    ∀ (M : Set Operator) (trace : Operator → ℂ),\n      let adjoint (x : Operator) : Operator := ContinuousLinearMap.adjoint x\n      let positive (x : Operator) : Prop := ∃ y ∈ M, x = adjoint y * y\n      let projection (p : Operator) : Prop := p ∈ M ∧ adjoint p = p ∧ p * p = p\n      let upperBound (S : Set Operator) (x : Operator) : Prop :=\n        x ∈ M ∧ ∀ a ∈ S, positive (x - a)\n      (1 : Operator) ∈ M →\n      (∀ x ∈ M, adjoint x ∈ M) →\n      (∀ (z : ℂ) (x : Operator), x ∈ M → z • x ∈ M) →\n      (∀ x ∈ M, ∀ y ∈ M, x + y ∈ M ∧ x * y ∈ M) →\n      (∀ x : Operator,\n        (∀ (n : ℕ) (u v : Fin n → H) (ε : ℝ), 0 < ε →\n          ∃ y ∈ M, ∀ j : Fin n,\n            ‖@Inner.inner ℂ H _ ((y - x) (u j)) (v j)‖ < ε) →\n        x ∈ M) →\n      (∀ x ∈ M, (∀ y ∈ M, x * y = y * x) → ∃ z : ℂ, x = z • (1 : Operator)) →\n      (∀ p : Operator, projection p → p ≠ 0 →\n        ∃ q : Operator, projection q ∧ q ≠ 0 ∧ q ≠ p ∧ p * q = q) →\n      trace 1 = 1 →\n      (∀ (z : ℂ) (x : Operator), x ∈ M → trace (z • x) = z * trace x) →\n      (∀ x ∈ M, ∀ y ∈ M,\n        trace (x + y) = trace x + trace y ∧ trace (x * y) = trace (y * x)) →\n      (∀ x : Operator, positive x →\n        (trace x).im = 0 ∧ 0 ≤ (trace x).re ∧ (x ≠ 0 → 0 < (trace x).re)) →\n      (∀ (S : Set Operator) (x : Operator), S.Nonempty →\n        (∀ a ∈ S, positive a) →\n        (∀ a ∈ S, ∀ b ∈ S, ∃ c ∈ S, positive (c - a) ∧ positive (c - b)) →\n        upperBound S x →\n        (∀ y : Operator, upperBound S y → positive (y - x)) →\n        IsLUB (Set.image (fun a : Operator => (trace a).re) S) (trace x).re) →\n      ∀ (density inverse : Operator), positive density → inverse ∈ M →\n        density * inverse = 1 → inverse * density = 1 →\n        let kappa : ℝ := ‖density‖ * ‖inverse‖\n        let quotientValues : Set ℝ :=\n          {r | ∃ A B modulus : Operator,\n            let X := A + Complex.I • B\n            positive A ∧ positive B ∧ positive modulus ∧ X ≠ 0 ∧\n              modulus * modulus = adjoint X * X ∧\n              0 < (trace (density * modulus)).re ∧\n              r = (trace (density * A)).re / (trace (density * modulus)).re}\n        IsLUB quotientValues ((kappa + 1) / (2 * Real.sqrt kappa))\n",
+    "state": "preparing",
+    "target_digest": "78335fe6854ad00cf7822e31c7ce1b6519521c5001fedd50660215d096d6619d"
+  },
+  "target_id": "proposition"
+}
