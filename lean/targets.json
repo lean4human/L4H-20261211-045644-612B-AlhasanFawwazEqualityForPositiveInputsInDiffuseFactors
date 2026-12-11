@@ -24,6 +24,30 @@
           "value": "本题问，当被检验算子的实部和虚部均为正时，中心 Kantorovich 上界在每个弥散有限因子中是否仍为最佳上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero individual inputs and singular nonzero combined operators are in scope. The scalar density case gives the value one. The result asks for the supremum and permits failure of attainment.",
+        "correspondence": {
+          "conclusion": "The central Kantorovich value is asserted to be exactly the supremum of the admissible quotients for every such factor and density.",
+          "correspondence": "The target encodes the factor and trace through operator-algebra and normality conditions, and expresses the exact supremum through the least upper bound relation on real quotients.",
+          "definitions": "The quotient uses the trace weighted by a positive invertible density and the positive square root of the adjoint product. The central condition number is the ordinary operator condition number on a factor.",
+          "hypotheses": "The ambient algebra is a finite diffuse von Neumann factor with a faithful normal tracial state. Both inputs are positive and their complex combination is nonzero.",
+          "reviewer": "site-review-EbasHDFRFkmZoOjxO754toOx1CmQfoIrgKMx-iYK01E",
+          "scope": "The registration covers the positive-input type two one factor equality. The fixed-dimension matrix bound, the unrestricted factor equality and determination of the full constant are separate source questions.",
+          "source_statement": "The final sentence of Item Five in Section Eleven, Subsection Two extends the immediately preceding factor equality question to a positive second input."
+        },
+        "dependencies": "Use the paper’s Section Three and Table Two for the trace and condition number, Section Five for the quotient and upper bound, and Section Eleven for the restricted class and the sharpness question.",
+        "domains": "The Hilbert space is complex, the factor is finite and diffuse, the trace is normalized, and all positive invertible densities in the factor are in scope.",
+        "evidence": {
+          "audit_sha256": "f5471a83e5d7c1060d99680cdcd81ba0aca8c861c07995e55cc3f2533e94b91d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5243ba210b8958277bd7e54e96a40b38fdec412a160e057be7dc18d54799e796"
+        },
+        "nonvacuity": "The identity with zero second input gives quotient one in every eligible factor. Faithfulness of the weighted trace gives positive denominator throughout the quotient domain.",
+        "preparer": "site-publication-9cd094e87bbca21f9465fedadeaab711fd55aebb",
+        "reviewer": "site-review-EbasHDFRFkmZoOjxO754toOx1CmQfoIrgKMx-iYK01E",
+        "source_sha256": "be216c9adcb822fd0ac7aa847ae15a451ef202c1f13d5547c1f29b6278ad6ca4",
+        "target_digest": "78335fe6854ad00cf7822e31c7ce1b6519521c5001fedd50660215d096d6619d"
+      },
       "source": {
         "authors": [
           "Sami Abdullah Abed",
@@ -36,7 +60,7 @@
         "revision": "9cd094e87bbca21f9465fedadeaab711fd55aebb",
         "sha256": "be216c9adcb822fd0ac7aa847ae15a451ef202c1f13d5547c1f29b6278ad6ca4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "78335fe6854ad00cf7822e31c7ce1b6519521c5001fedd50660215d096d6619d"
     }
   }
